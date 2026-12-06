@@ -1,8 +1,8 @@
 const dialog = document.getElementById("entry-dialog")
 const form = document.getElementById('entry-form');
 
-//create an array to store the user input form the form
-const jobEntries = [];
+//Loads jobEntries from Local Storage into the jobEntries variable.
+const jobEntries = JSON.parse(localStorage.getItem('jobEntries'));
 
 document.getElementById("add-btn").addEventListener("click", () => {
   form.reset();
@@ -32,11 +32,10 @@ form.addEventListener("submit", () => {
 
 
 //Generates the week label starting from Monday to Sunday. Updated week-label html element 
-function generateWeekLabel(){
-  const today = new Date();
-  const diffToMon = (today.getDay() + 6 )% 7;
+function generateWeekAndYearLabel(){
 
   const startDate = new Date();
+  const diffToMon = (startDate.getDay() + 6 )% 7;
   startDate.setDate(startDate.getDate() - diffToMon);
 
   const endDate = new Date(startDate);
@@ -49,17 +48,13 @@ function generateWeekLabel(){
 
   document.getElementById("week-range").textContent = weekLabel;
 
-};
-
-//Generates the week label
-generateWeekLabel();
-
-//Generates the year label and updates html element
-function generateYearLabel() {
-  const today = new Date();
-  const yearLabel = today.getFullYear();
+  const yearLabel = startDate.getFullYear();
   document.getElementById("week-year").textContent = yearLabel;
+
 };
 
-//Generates the year label
-generateYearLabel();
+//Generates the week and yearlabel
+generateWeekAndYearLabel();
+
+
+

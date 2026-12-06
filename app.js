@@ -27,7 +27,25 @@ form.addEventListener("submit", () => {
   console.log(jobEntries);
 });
 
+//Generates the week label starting from Monday to Sunday. Updated week-label html element 
+function generateWeekLabel(){
+  const today = new Date();
+  const diffToMon = (today.getDay() + 6 )% 7;
 
+  const startDate = new Date(today);
+  startDate.setDate(today.getDate() - diffToMon);
 
+  const endDate = new Date(startDate);
+  endDate.setDate(startDate.getDate() + 6);
 
+  const weekLabel = new Intl.DateTimeFormat('en-NZ', {
+    day: 'numeric',
+    month: 'short'
+  }).formatRange(startDate, endDate);
 
+  document.getElementById("week-range").innerHTML = weekLabel;
+
+};
+
+//Generates the week label
+generateWeekLabel();

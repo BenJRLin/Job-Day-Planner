@@ -132,7 +132,7 @@ document.getElementById("prev-week").addEventListener("click", () => {
 
 //Generate code by assigning weekStart to today and re-generate the week
 document.getElementById("today-btn").addEventListener("click", () => {
-  weekStart.setDate(new Date().getDate());
+  weekStart = getMonday(new Date());
   generateWeek();
 });
 

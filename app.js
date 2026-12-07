@@ -87,7 +87,7 @@ function generateWeek() {
     });
 
     let isToday = undefined;
-    if(today === day){
+    if(new Date() === Date(weekStart)){
       isToday = true;
     }else{
       isToday = false;

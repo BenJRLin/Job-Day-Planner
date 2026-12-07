@@ -59,10 +59,6 @@ function generateYearLabel(weekStart){
 };
 
 
-
-
-
-
 //declare variable weekStart which runs the function with todays day added as a parameter. This will retrieve the Monday of a given week. 
 let weekStart = getMonday(new Date());  
 
@@ -121,5 +117,25 @@ function generateWeek() {
 };
 
 generateWeek();
+
+//Generate code by modifying weekStart by +7 days and re-generate the week
+document.getElementById("next-week").addEventListener("click", () => {
+  weekStart.setDate(weekStart.getDate() + 7);
+  generateWeek();
+});
+
+//Generate code by modifying weekStart by -7 days and re-generate the week
+document.getElementById("prev-week").addEventListener("click", () => {
+  weekStart.setDate(weekStart.getDate() - 7);
+  generateWeek();
+});
+
+//Generate code by assigning weekStart to today and re-generate the week
+document.getElementById("today-btn").addEventListener("click", () => {
+  weekStart.setDate(new Date().getDate());
+  generateWeek();
+});
+
+
 
 

@@ -136,11 +136,11 @@ document.getElementById("today-btn").addEventListener("click", () => {
 
 //function converts a date into YYYY-MM-DD notation
 function toDateString(date) {
-  let year = date.getFullYear(date);
-  let month = date.getMonth(date);
-  let dayOfMonth = date.getDate();
+  let year = date.getFullYear();
+  let month = string(date.getMonth() + 1);
+  let dayOfMonth = string(date.getDate());
 
-  return `${year}-${month}-${dayOfMonth}`;
+  return `${year}-${(month).padStart(2,'0')}-${dayOfMonth.padStart(2,'0')}`;
 };
 
 

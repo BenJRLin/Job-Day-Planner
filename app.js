@@ -82,7 +82,6 @@ function generateWeek() {
     const dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
 
 
-
       const dayName = day.toLocaleDateString('en-NZ', {weekday: 'long'});  
 
       const dayNumber = day.toLocaleDateString('en-NZ', {day: 'numeric'});
@@ -105,23 +104,22 @@ function generateWeek() {
       //the html for the list within entriesHTML
 
       for (let j=0; j < dayEntries.length; j++) {
-          entriesHTML += 
-          `
-          <ul class="entries">
-            <li class="entry entry--trade" data-id="${dayEntries[j].id}">
-              <span class="entry-time">${dayEntries[j].time}</span>
-              <span class="entry-title">${dayEntries[j].title}</span>
-              <span class="entry-notes">${dayEntries[j].notes}</span>
-            </li>
-          </ul>
-          `;
+        entryType = dayEntries[j].type;
+        console.log(entryType);
+
+        entriesHTML += 
+        `
+          <li class="entry entry--${entryType}" data-id="${dayEntries[j].id}">
+            <span class="entry-time">${dayEntries[j].time}</span>
+            <span class="entry-title">${dayEntries[j].title}</span>
+            <span class="entry-notes">${dayEntries[j].notes}</span>
+          </li>
+        `;
       };
       if(dayEntries.length === 0){
           entriesHTML += 
           `
-          <ul class="entries">
               <li class="empty">Nothing booked</li>
-          </ul>
           `;
       };
       
@@ -133,9 +131,9 @@ function generateWeek() {
             <span class="day-name">${dayName}</span>
             <span class="day-num">${dayNumber}</span>
           </header>
-          
-            ${entriesHTML}
-          
+            <ul class="entries">
+              ${entriesHTML}
+            </ul>
         </section>
     `
     }

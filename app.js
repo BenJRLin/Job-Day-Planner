@@ -138,7 +138,7 @@ document.getElementById("today-btn").addEventListener("click", () => {
 function toDateString(date) {
   let year = date.getFullYear(date);
   let month = date.getMonth(date);
-  let dayOfMonth = date.getDay();
+  let dayOfMonth = date.getDate();
 
   return `${year}-${month}-${dayOfMonth}`;
 };

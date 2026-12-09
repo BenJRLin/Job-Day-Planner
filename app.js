@@ -180,6 +180,12 @@ function escapeHTML(textHTML) {
   return textHTML.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 };
 
-
-
+document.querySelector(".week").addEventListener("click", (event) => {
+  entry = event.target.closest(".entry");
+  if (!entry) {
+    return;
+  }else {
+    console.log(event.target.closest(".entry").dataset.id);
+  };
+});
 

@@ -27,6 +27,7 @@ form.addEventListener("submit", () => {
   });
 
   localStorage.setItem('jobEntries', JSON.stringify(jobEntries));
+  generateWeek();
 });
 
 //Separately determine the monday used for the weekly job list.
@@ -76,7 +77,7 @@ function generateWeek() {
 
   for (let i = 0; i < 7; i++){
 
-    //declare variable dayEntries which stores matching dates for a given week 
+    //declare variable dayEntries which store`s matching dates for a given week 
     const day = new Date(weekStart);
     day.setDate(weekStart.getDate() + i);
     const dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
@@ -100,12 +101,11 @@ function generateWeek() {
       //declare a template string to hole the entries for a given day
       let entriesHTML = ``;
 
-      //create a for loop that loops through all the entries for a given day, and generate
+      //create a for loop that loops through all the e`ntries for a given day, and generate
       //the html for the list within entriesHTML
 
       for (let j=0; j < dayEntries.length; j++) {
-        entryType = dayEntries[j].type;
-        console.log(entryType);
+        const entryType = dayEntries[j].type;
 
         entriesHTML += 
         `

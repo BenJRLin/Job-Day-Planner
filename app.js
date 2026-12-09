@@ -6,18 +6,32 @@ const jobEntries = JSON.parse(localStorage.getItem('jobEntries')) || [];
 
 document.getElementById("add-btn").addEventListener("click", () => {
   form.reset();
+  editingId = null;
   dialog.showModal();
 });
 
 document.getElementById("cancel-btn").addEventListener("click", () => {
+  editingId = null;
   dialog.close();
 });
 
+let editingId = null;
+
   //Transfer user input into jobEntries array on submit. Then save in Local Storage.
 form.addEventListener("submit", () => {
-  const formData = Object.fromEntries(new FormData(form));
+const formData = Object.fromEntries(new FormData(form));
+  if (editingId) {
+    const selectedTask = getEntryById(editingId);
 
-  jobEntries.push({
+    selectedTask.title = formData.title;
+    selectedTask.date = formData.date;
+    selectedTask.time = formData.time;
+    selectedTask.type = formData.type;
+    selectedTask.notes = formData.notes;
+
+    editingId = null;
+  }else{
+    jobEntries.push({
     id: crypto.randomUUID(),
     title: formData.title,
     date: formData.date,
@@ -25,6 +39,7 @@ form.addEventListener("submit", () => {
     type: formData.type,
     notes: formData.notes
   });
+};
 
   localStorage.setItem('jobEntries', JSON.stringify(jobEntries));
   generateWeek();
@@ -181,11 +196,19 @@ function escapeHTML(textHTML) {
 };
 
 document.querySelector(".week").addEventListener("click", (event) => {
-  const entry = event.target.closest(".entry");
-  if (!entry) {
+  const entryEl = event.target.closest(".entry");
+  if (!entryEl) {
     return;
   }else {
-    console.log(getEntryById(entry.dataset.id));
+    const selectedTask = getEntryById(entryEl.dataset.id)
+    editingId = selectedTask.id;
+    form.reset();
+    form.elements.title.value = selectedTask.title;
+    form.elements.date.value = selectedTask.date;
+    form.elements.time.value = selectedTask.time;
+    form.elements.type.value = selectedTask.type;
+    form.elements.notes.value = selectedTask.notes;
+    dialog.showModal();
   };
 });
 
@@ -193,9 +216,9 @@ document.querySelector(".week").addEventListener("click", (event) => {
 function getEntryById(taskId) {
   for (let i = 0; i<jobEntries.length; i++) {
     if (jobEntries[i].id === taskId) {
-      return(jobEntries[i]);
-    }else {
-      continue;
+      return jobEntries[i];
     }
   };
 };
+
+

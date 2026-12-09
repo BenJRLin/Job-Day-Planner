@@ -181,11 +181,21 @@ function escapeHTML(textHTML) {
 };
 
 document.querySelector(".week").addEventListener("click", (event) => {
-  entry = event.target.closest(".entry");
+  const entry = event.target.closest(".entry");
   if (!entry) {
     return;
   }else {
-    console.log(event.target.closest(".entry").dataset.id);
+    console.log(getEntryById(entry.dataset.id));
   };
 });
 
+
+function getEntryById(taskId) {
+  for (let i = 0; i<jobEntries.length; i++) {
+    if (jobEntries[i].id === taskId) {
+      return(jobEntries[i]);
+    }else {
+      continue;
+    }
+  };
+};

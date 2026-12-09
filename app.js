@@ -101,7 +101,7 @@ function generateWeek() {
       //declare a template string to hole the entries for a given day
       let entriesHTML = ``;
 
-      //create a for loop that loops through all the e`ntries for a given day, and generate
+      //create a for loop that loops through all the entries for a given day, and generate
       //the html for the list within entriesHTML
 
       for (let j=0; j < dayEntries.length; j++) {
@@ -109,10 +109,10 @@ function generateWeek() {
 
         entriesHTML += 
         `
-          <li class="entry entry--${entryType}" data-id="${dayEntries[j].id}">
-            <span class="entry-time">${dayEntries[j].time}</span>
-            <span class="entry-title">${dayEntries[j].title}</span>
-            <span class="entry-notes">${dayEntries[j].notes}</span>
+          <li class="entry entry--${entryType}" data-id="${escapeHTML(dayEntries[j].id)}">
+            <span class="entry-time">${escapeHTML(dayEntries[j].time)}</span>
+            <span class="entry-title">${escapeHTML(dayEntries[j].title)}</span>
+            <span class="entry-notes">${escapeHTML(dayEntries[j].notes)}</span>
           </li>
         `;
       };
@@ -175,6 +175,11 @@ function toDateString(date) {
 
   return `${year}-${(month).padStart(2,'0')}-${dayOfMonth.padStart(2,'0')}`;
 };
+
+function escapeHTML(textHTML) {
+  return textHTML.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+};
+
 
 
 

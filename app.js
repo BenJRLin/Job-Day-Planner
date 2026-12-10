@@ -102,6 +102,9 @@ function generateWeek() {
   generateWeekLabel(weekStart);
   generateYearLabel(weekStart);
 
+
+  
+
   for (let i = 0; i < 7; i++){
 
     //declare variable dayEntries which store`s matching dates for a given week 
@@ -109,7 +112,15 @@ function generateWeek() {
     day.setDate(weekStart.getDate() + i);
     const dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
 
-
+    dayEntries.sort((a, b) => {
+      if (a.time === ""){
+        return +1;
+      }else if (b.time === ""){
+        return +1;
+      };
+      return a.time.localeCompare(b.time);
+    });
+    
       const dayName = day.toLocaleDateString('en-NZ', {weekday: 'long'});  
 
       const dayNumber = day.toLocaleDateString('en-NZ', {day: 'numeric'});

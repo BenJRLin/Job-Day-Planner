@@ -344,3 +344,12 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.entry-title,
+.entry-notes {
+  overflow-wrap: anywhere;      /* still stops long words escaping the card */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;        /* show at most 2 lines, then … */
+  overflow: hidden;
+}

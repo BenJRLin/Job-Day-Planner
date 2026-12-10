@@ -7,6 +7,7 @@ const jobEntries = JSON.parse(localStorage.getItem('jobEntries')) || [];
 document.getElementById("add-btn").addEventListener("click", () => {
   form.reset();
   editingId = null;
+  document.getElementById("delete-btn").hidden = true;
   dialog.showModal();
 });
 

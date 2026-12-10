@@ -6,6 +6,7 @@ const jobEntries = JSON.parse(localStorage.getItem('jobEntries')) || [];
 
 document.getElementById("add-btn").addEventListener("click", () => {
   form.reset();
+  document.getElementById('dialog-title').textContent = "Add entry";
   editingId = null;
   document.getElementById("delete-btn").hidden = true;
   dialog.showModal();
@@ -214,6 +215,7 @@ document.querySelector(".week").addEventListener("click", (event) => {
     const selectedTask = getEntryById(entryEl.dataset.id)
     editingId = selectedTask.id;
     form.reset();
+    document.getElementById('dialog-title').textContent = "Edit entry";
     form.elements.title.value = selectedTask.title;
     form.elements.date.value = selectedTask.date;
     form.elements.time.value = selectedTask.time;

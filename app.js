@@ -15,6 +15,11 @@ document.getElementById("cancel-btn").addEventListener("click", () => {
   dialog.close();
 });
 
+document.getElementById("delete-btn").addEventListener("click", () => {
+  editingId = null;
+  dialog.close();
+});
+
 let editingId = null;
 
   //Transfer user input into jobEntries array on submit. Then save in Local Storage.
@@ -208,6 +213,7 @@ document.querySelector(".week").addEventListener("click", (event) => {
     form.elements.time.value = selectedTask.time;
     form.elements.type.value = selectedTask.type;
     form.elements.notes.value = selectedTask.notes;
+    document.getElementById("delete-btn").removeAttribute('hidden');
     dialog.showModal();
   };
 });

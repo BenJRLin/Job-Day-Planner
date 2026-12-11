@@ -116,7 +116,7 @@ function generateWeek() {
       if (a.time === ""){
         return +1;
       }else if (b.time === ""){
-        return +1;
+        return -1;
       };
       return a.time.localeCompare(b.time);
     });

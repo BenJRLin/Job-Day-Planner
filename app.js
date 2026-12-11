@@ -20,12 +20,18 @@ document.getElementById("cancel-btn").addEventListener("click", () => {
 document.getElementById("delete-btn").addEventListener("click", () => {
   //find index of button being deleted
   const index = jobEntries.findIndex(item => item.id ===editingId);
-  jobEntries.splice(index,1);
+  
+  if(index === -1) {
+    console.log("Item not found");
+  }else{
+    jobEntries.splice(index,1);
+  };
+
   localStorage.setItem('jobEntries', JSON.stringify(jobEntries));
   dialog.close();
   editingId = null;
   generateWeek();
-});
+})
 
 let editingId = null;
 
@@ -249,3 +255,6 @@ function getEntryById(taskId) {
 };
 
 
+document.querySelector(".legend").addEventListener("click", (event) => {
+  console.log(event.target.closest("li"));
+});

@@ -113,10 +113,12 @@ function generateWeek() {
     const dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
 
     dayEntries.sort((a, b) => {
-      if (a.time === ""){
-        return +1;
+      if ((a.time === "") && (b.time === "")){
+        return 0;
       }else if (b.time === ""){
         return -1;
+      }else if (a.time === ""){
+        return +1;
       };
       return a.time.localeCompare(b.time);
     });

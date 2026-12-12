@@ -95,6 +95,7 @@ function generateYearLabel(weekStart){
 
 //declare variable weekStart which runs the function with todays day added as a parameter. This will retrieve the Monday of a given week. 
 let weekStart = getMonday(new Date());  
+let legendSelection = undefined;
 
 function generateWeek() {
 
@@ -116,7 +117,12 @@ function generateWeek() {
     //declare variable dayEntries which store`s matching dates for a given week 
     const day = new Date(weekStart);
     day.setDate(weekStart.getDate() + i);
-    const dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
+    let dayEntries = [];
+    if(legendSelection === undefined){
+      dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
+    }else {
+     dayEntries = dayEntries = jobEntries.filter(entry => entry.date === toDateString(day)).filter(entry => entry.date === toDateString(day)).filter(entry => entry.type === legendSelection);
+    };
 
     dayEntries.sort((a, b) => {
       if ((a.time === "") && (b.time === "")){
@@ -151,6 +157,7 @@ function generateWeek() {
       //the html for the list within entriesHTML
 
       for (let j=0; j < dayEntries.length; j++) {
+        
         const entryType = dayEntries[j].type;
 
         entriesHTML += 
@@ -223,6 +230,11 @@ function toDateString(date) {
 };
 
 function escapeHTML(textHTML) {
+  
+  if (textHTML === undefined || textHTML === null) {
+    return "";
+  }
+  textHTML = String(textHTML);
   return textHTML.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 };
 
@@ -254,7 +266,22 @@ function getEntryById(taskId) {
   };
 };
 
+//function legendSort(){
+  
 
 document.querySelector(".legend").addEventListener("click", (event) => {
-  console.log(event.target.closest("li"));
+  
+  const optionSelection = event.target.closest("li");
+
+  if (!optionSelection){
+    return
+  }
+  legendSelection = optionSelection.dataset.type;  
+  generateWeek();
+  legendSelection = undefined;
 });
+
+
+
+
+//};

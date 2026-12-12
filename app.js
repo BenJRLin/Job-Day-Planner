@@ -266,8 +266,6 @@ function getEntryById(taskId) {
   };
 };
 
-//function legendSort(){
-  
 
 document.querySelector(".legend").addEventListener("click", (event) => {
   
@@ -276,12 +274,20 @@ document.querySelector(".legend").addEventListener("click", (event) => {
   if (!optionSelection){
     return
   }
-  legendSelection = optionSelection.dataset.type;  
+  legendSelection = optionSelection.dataset.type;
+
+  console.log(optionSelection.classList.contains("is-active"));
+
+  if (optionSelection.classList.contains("is-active")){
+    optionSelection.classList.remove("is-active");
+  }else {
+    const allTypes = document.querySelectorAll(".is-active");
+    allTypes.forEach((item) => {
+      item.classList.remove("is-active");
+    });
+    optionSelection.classList.add("is-active");
+  };
+
   generateWeek();
-  legendSelection = undefined;
+
 });
-
-
-
-
-//};

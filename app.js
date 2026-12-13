@@ -121,8 +121,8 @@ function generateWeek() {
     if(legendSelection === undefined){
       dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
     }else {
-     dayEntries = dayEntries = jobEntries.filter(entry => entry.date === toDateString(day)).filter(entry => entry.date === toDateString(day)).filter(entry => entry.type === legendSelection);
-    };
+      dayEntries = jobEntries.filter(entry => entry.date === toDateString(day)).filter(entry => entry.date === toDateString(day)).filter(entry => entry.type === legendSelection);
+    }
 
     dayEntries.sort((a, b) => {
       if ((a.time === "") && (b.time === "")){
@@ -188,15 +188,13 @@ function generateWeek() {
               ${entriesHTML}
             </ul>
         </section>
-    `
+    `  
+    document.getElementById("week").innerHTML = weekHTML; 
     }
-    
-  document.getElementById("week").innerHTML = weekHTML; 
 };
 
+generateWeek();
 
-
-  generateWeek();
   
 
 
@@ -280,6 +278,7 @@ document.querySelector(".legend").addEventListener("click", (event) => {
 
   if (optionSelection.classList.contains("is-active")){
     optionSelection.classList.remove("is-active");
+    legendSelection = undefined;
   }else {
     const allTypes = document.querySelectorAll(".is-active");
     allTypes.forEach((item) => {

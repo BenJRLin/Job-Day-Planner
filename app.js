@@ -121,7 +121,7 @@ function generateWeek() {
     if(legendSelection === undefined){
       dayEntries = jobEntries.filter(entry => entry.date === toDateString(day));
     }else {
-      dayEntries = jobEntries.filter(entry => entry.date === toDateString(day)).filter(entry => entry.date === toDateString(day)).filter(entry => entry.type === legendSelection);
+      dayEntries = jobEntries.filter(entry => entry.date === toDateString(day)).filter(entry => entry.type === legendSelection);
     }
 
     dayEntries.sort((a, b) => {
@@ -142,13 +142,7 @@ function generateWeek() {
       const dateString = toDateString(day);
 
 
-      let isToday = undefined;
-      
-      if(day.toDateString() === new Date().toDateString()){
-        isToday = true;
-      }else{
-        isToday = false;
-      };
+      const isToday = day.toDateString() === new Date().toDateString();
 
       //declare a template string to hole the entries for a given day
       let entriesHTML = ``;
@@ -189,8 +183,9 @@ function generateWeek() {
             </ul>
         </section>
     `  
-    document.getElementById("week").innerHTML = weekHTML; 
+
     }
+    document.getElementById("week").innerHTML = weekHTML; 
 };
 
 generateWeek();
@@ -273,8 +268,6 @@ document.querySelector(".legend").addEventListener("click", (event) => {
     return
   }
   legendSelection = optionSelection.dataset.type;
-
-  console.log(optionSelection.classList.contains("is-active"));
 
   if (optionSelection.classList.contains("is-active")){
     optionSelection.classList.remove("is-active");

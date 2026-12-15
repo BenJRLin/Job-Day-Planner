@@ -283,3 +283,19 @@ document.querySelector(".legend").addEventListener("click", (event) => {
   generateWeek();
 
 });
+
+document.querySelector(".week").addEventListener("click", (event) => {
+  
+  const entryEL = event.target.closest(".entry");
+  const dayEL = event.target.closest("section");
+  if (entryEL){
+    return; //edit handler ie clicking on task will activate therefore this event listener will stop allowing other event listener to show dialogue when task is clicked.
+  }
+  form.reset();
+  form.elements.date.value = dayEL.dataset.date;
+  document.getElementById('dialog-title').textContent = "Add entry";
+  editingId = null; //don't show delte button. Treat this click event as adding new task
+  document.getElementById("delete-btn").hidden = true;
+  dialog.showModal();
+
+});

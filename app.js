@@ -5,12 +5,18 @@ const form = document.getElementById('entry-form');
 const jobEntries = JSON.parse(localStorage.getItem('jobEntries')) || [];
 
 document.getElementById("add-btn").addEventListener("click", () => {
-  form.reset();
+
   document.getElementById('dialog-title').textContent = "Add entry";
-  editingId = null;
+
   document.getElementById("delete-btn").hidden = true;
-  dialog.showModal();
+  clearDialogue();
 });
+
+function clearDialogue() {
+  form.reset();
+  editingId = null;
+  dialog.showModal();
+};
 
 document.getElementById("cancel-btn").addEventListener("click", () => {
   editingId = null;
@@ -291,11 +297,8 @@ document.querySelector(".week").addEventListener("click", (event) => {
   if (entryEL){
     return; //edit handler ie clicking on task will activate therefore this event listener will stop allowing other event listener to show dialogue when task is clicked.
   }
-  form.reset();
+  clearDialogue();
   form.elements.date.value = dayEL.dataset.date;
   document.getElementById('dialog-title').textContent = "Add entry";
-  editingId = null; //don't show delte button. Treat this click event as adding new task
   document.getElementById("delete-btn").hidden = true;
-  dialog.showModal();
-
 });

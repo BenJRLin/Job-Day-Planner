@@ -10,6 +10,9 @@ document.getElementById("add-btn").addEventListener("click", () => {
 
   document.getElementById("delete-btn").hidden = true;
   clearDialogue();
+
+  const day = new Date();
+  form.elements.date.value = toDateString(day);
 });
 
 function clearDialogue() {
@@ -146,7 +149,6 @@ function generateWeek() {
       const dayNumber = day.toLocaleDateString('en-NZ', {day: 'numeric'});
 
       const dateString = toDateString(day);
-
 
       const isToday = day.toDateString() === new Date().toDateString();
 
@@ -296,6 +298,9 @@ document.querySelector(".week").addEventListener("click", (event) => {
   const dayEL = event.target.closest("section");
   if (entryEL){
     return; //edit handler ie clicking on task will activate therefore this event listener will stop allowing other event listener to show dialogue when task is clicked.
+  }
+  if (!dayEL){
+    return;
   }
   clearDialogue();
   form.elements.date.value = dayEL.dataset.date;
